@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>خدمة متابعة المدربات | أكاديمية دنيا</title>
+<style>
+:root{--wine:#8E1B2A;--ink:#141414;--cream:#F5EFE6;--gold:#D9B46A;--line:#e6dccb}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.75}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+header{background:var(--wine);color:#fff;border-radius:18px;padding:28px 22px;text-align:center;border-bottom:5px solid var(--gold)}
+header small{color:var(--gold);font-weight:700;letter-spacing:.5px}
+header h1{margin:6px 0 8px;font-size:28px;line-height:1.35}
+header p{margin:0;opacity:.92;font-size:16px}
+.card{background:#fff;border-radius:18px;padding:22px;margin-top:18px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.card h2{margin:0 0 12px;font-size:20px;color:var(--wine)}
+ul.pts{margin:0;padding:0;list-style:none}
+ul.pts li{padding:8px 0 8px 0;border-bottom:1px dashed var(--line)}
+ul.pts li:last-child{border:0}
+ul.pts li:before{content:"✔ ";color:var(--gold);font-weight:700}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,select{width:100%;padding:13px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--wine)}
+.ltr{direction:ltr;text-align:left}
+.err{color:#b00020;font-size:13.5px;min-height:18px;margin-top:3px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-weight:500;margin:0;cursor:pointer}
+.opt input{width:auto;margin:0}
+.opt:has(input:checked){border-color:var(--wine);background:#fbf0f1}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:14px;background:var(--wine);color:#fff;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
+button:disabled{opacity:.6}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.badge{background:#fbe9ec;color:var(--wine);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.bio p{margin:0 0 10px}
+.done{display:none;text-align:center}
+.done h2{font-size:24px}
+.done a{display:inline-block;margin-top:12px;background:#25D366;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700}
+footer{text-align:center;color:#7a6f60;font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<small>أكاديمية دنيا للتدريب</small>
+<h1>خدمة متابعة المدربات</h1>
+<p>لديكِ دورة، ونبني معكِ السيستم الذي يوصّلها لعميلات: صفحات بيع، متابعة التسجيلات، ربط الإعلانات، وحجز المواعيد.</p>
+</header>
+
+<div class="card">
+<h2>سجّلي اهتمامكِ</h2>
+<p style="margin:0 0 4px">املئي الاستمارة، وفريقنا يتواصل معكِ على واتساب. كل الحقول إجبارية.</p>
+
+<form id="f" novalidate>
+<label for="name">الاسم الكامل</label>
+<input id="name" name="name" autocomplete="name" required minlength="2">
+<div class="err" data-for="name"></div>
+
+<label for="phone">رقم الواتساب</label>
+<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" class="ltr" required placeholder="0XXXXXXXXX">
+<div class="err" data-for="phone"></div>
+
+<label for="email">البريد الإلكتروني</label>
+<input id="email" name="email" type="email" autocomplete="email" dir="ltr" class="ltr" required placeholder="name@example.com">
+<div class="err" data-for="email"></div>
+
+<label for="wilaya">الولاية</label>
+<input id="wilaya" name="wilaya" autocomplete="address-level1" required>
+<div class="err" data-for="wilaya"></div>
+
+<label for="field">مجال تدريبكِ</label>
+<select id="field" name="field" required>
+<option value="">اختاري</option>
+<option>كوتشينغ</option>
+<option>تنمية بشرية</option>
+<option>مهارات</option>
+<option>أخرى</option>
+</select>
+<div class="err" data-for="field"></div>
+
+<label>هل عندكِ دورة جاهزة؟</label>
+<div class="opts" data-group="ready">
+<label class="opt"><input type="radio" name="ready" value="نعم" required> نعم</label>
+<label class="opt"><input type="radio" name="ready" value="قيد التحضير"> قيد التحضير</label>
+<label class="opt"><input type="radio" name="ready" value="لا"> لا</label>
+</div>
+<div class="err" data-for="ready"></div>
+
+<label for="where">وين تبيعي حالياً؟</label>
+<select id="where" name="where" required>
+<option value="">اختاري</option>
+<option>صفحة إنستغرام</option>
+<option>فيسبوك</option>
+<option>واتساب</option>
+<option>موقع</option>
+<option>ما نبيعش بعد</option>
+</select>
+<div class="err" data-for="where"></div>
+
+<label for="need">شنو أهم حاجة تحتاجيها؟</label>
+<select id="need" name="need" required>
+<option value="">اختاري</option>
+<option>صفحات بيع</option>
+<option>متابعة التسجيلات</option>
+<option>ربط الإعلانات</option>
+<option>حجز المواعيد</option>
+<option>تصوير في استوديو ELITE</option>
+</select>
+<div class="err" data-for="need"></div>
+
+<label for="start">متى تحبي تبدي؟</label>
+<select id="start" name="start" required>
+<option value="">اختاري</option>
+<option>الآن</option>
+<option>خلال شهر</option>
+<option>نستفسر فقط</option>
+</select>
+<div class="err" data-for="start"></div>
+
+<label>هل تعرفي أن السيستم جزء من التسويق، ويحتاج إعلان ممول موجه باش يوصل لعميلات؟</label>
+<div class="opts" data-group="aware">
+<label class="opt"><input type="radio" name="aware" value="نعم، أعرف" required> نعم، أعرف</label>
+<label class="opt"><input type="radio" name="aware" value="سمعت بالموضوع وحابة نفهم أكثر"> سمعت بالموضوع وحابة نفهم أكثر</label>
+<label class="opt"><input type="radio" name="aware" value="لا، أول مرة"> لا، أول مرة</label>
+</div>
+<div class="err" data-for="aware"></div>
+
+<label>هل أنتِ مستعدة تستثمري في السيستم وفي الإعلان الممول؟</label>
+<div class="opts" data-group="invest">
+<label class="opt"><input type="radio" name="invest" value="نعم، مستعدة" required> نعم، مستعدة</label>
+<label class="opt"><input type="radio" name="invest" value="نعم، لكن نحتاج نعرف التفاصيل أولاً"> نعم، لكن نحتاج نعرف التفاصيل أولاً</label>
+<label class="opt"><input type="radio" name="invest" value="ليس حالياً"> ليس حالياً</label>
+</div>
+<div class="err" data-for="invest"></div>
+
+<button type="submit" id="btn">إرسال التسجيل</button>
+<div class="err" id="gerr" style="text-align:center"></div>
+</form>
+
+<div class="done" id="done">
+<h2>وصلنا تسجيلكِ 🤍</h2>
+<p>سنتواصل معكِ على واتساب قريباً. إذا حبيتي، تقدري تراسلينا مباشرة:</p>
+<a href="https://wa.me/213790142037" target="_blank" rel="noopener">مراسلتنا على واتساب</a>
+</div>
+</div>
+
+<div class="card bio">
+<h2>الكوتش دنيا</h2>
+<div class="badges"><span class="badge">لايف كوتش</span><span class="badge">الوعي وإدارة الأعمال</span><span class="badge">أول أكاديمية للنساء فقط في الجزائر</span></div>
+<p>أرافقكِ في رحلتك نحو الوعي الذاتي والتشافي والتحرر الداخلي، لتستعيدي توازنك وتفهمي ذاتك وتبني حياة منسجمة وواضحة، فالوعي هو البوصلة الحقيقية لحياة ومشاريع ناجحة ومستقرة.</p>
+<p>على مدار سنوات من العمل طوّرتُ منهجاً يجمع بين العلم والخبرة والتجربة، ويصل المعرفة بالتطبيق العملي عبر تفاعل عميق وممارسة واعية، في مساحة آمنة تحتضن المرأة في نموّها الشخصي والمهني.</p>
+</div>
+<footer>أكاديمية دنيا · douniaacademy.dz</footer>
+</div>
+
+<script>
+var ENDPOINT="https://script.google.com/macros/s/AKfycbyvZM6F2oo3rt6bIvxHugLWYFcmtvH9mktSkxYqxb9S_jKLl97vfZIHJq9qxTRAC_0/exec";
+var f=document.getElementById('f'),btn=document.getElementById('btn');
+var MSG={name:"يرجى كتابة الاسم الكامل",phone:"يرجى كتابة رقم واتساب صحيح",email:"يرجى كتابة بريد إلكتروني صحيح",wilaya:"يرجى كتابة الولاية",field:"يرجى اختيار مجال تدريبك",ready:"يرجى الاختيار",where:"يرجى الاختيار",need:"يرجى الاختيار",start:"يرجى الاختيار",aware:"يرجى الاختيار",invest:"يرجى الاختيار"};
+function val(n){var e=f.elements[n];if(e&&e.length&&e[0].type==='radio'){var c=f.querySelector('input[name="'+n+'"]:checked');return c?c.value:''}return(e.value||'').trim()}
+function check(){
+ var ok=true;
+ Object.keys(MSG).forEach(function(n){
+  var v=val(n),bad=!v;
+  if(n==='name'&&v.length<2)bad=true;
+  if(n==='phone'&&!/^\+?[0-9\s]{8,25}$/.test(v))bad=true;
+  if(n==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))bad=true;
+  f.querySelector('.err[data-for="'+n+'"]').textContent=bad?MSG[n]:'';
+  if(bad)ok=false;
+ });
+ return ok;
+}
+f.addEventListener('submit',function(ev){
+ ev.preventDefault();
+ document.getElementById('gerr').textContent='';
+ if(!check()){var first=f.querySelector('.err:not(:empty)');if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return}
+ var p={};Object.keys(MSG).forEach(function(n){p[n]=val(n)});
+ btn.disabled=true;btn.textContent='جارٍ الإرسال...';
+ fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)})
+ .then(function(){f.style.display='none';document.getElementById('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'})})
+ .catch(function(){btn.disabled=false;btn.textContent='إرسال التسجيل';document.getElementById('gerr').textContent='تعذّر الإرسال، تأكدي من الإنترنت وأعيدي المحاولة'});
+});
+</script>
+</body>
+</html>
