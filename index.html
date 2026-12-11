@@ -134,6 +134,21 @@ footer{text-align:center;color:#7a6f60;font-size:13px;margin-top:22px}
 </div>
 <div class="err" data-for="invest"></div>
 
+<label>عندكِ مدخول من التدريب حالياً؟</label>
+<div class="opts" data-group="income">
+<label class="opt"><input type="radio" name="income" value="إيه" required> إيه</label>
+<label class="opt"><input type="radio" name="income" value="مازال ما بديتش"> مازال ما بديتش</label>
+</div>
+<div class="err" data-for="income"></div>
+
+<label>راكي مستعدة تستثمري في مشروعك هاد الشهر؟</label>
+<div class="opts" data-group="invest_month">
+<label class="opt"><input type="radio" name="invest_month" value="إيه" required> إيه</label>
+<label class="opt"><input type="radio" name="invest_month" value="بعد شهرين ولا أكثر"> بعد شهرين ولا أكثر</label>
+<label class="opt"><input type="radio" name="invest_month" value="مازال"> مازال</label>
+</div>
+<div class="err" data-for="invest_month"></div>
+
 <button type="submit" id="btn">إرسال التسجيل</button>
 <div class="err" id="gerr" style="text-align:center"></div>
 </form>
@@ -157,7 +172,7 @@ footer{text-align:center;color:#7a6f60;font-size:13px;margin-top:22px}
 <script>
 var ENDPOINT="https://script.google.com/macros/s/AKfycbyvZM6F2oo3rt6bIvxHugLWYFcmtvH9mktSkxYqxb9S_jKLl97vfZIHJq9qxTRAC_0/exec";
 var f=document.getElementById('f'),btn=document.getElementById('btn');
-var MSG={name:"يرجى كتابة الاسم الكامل",phone:"يرجى كتابة رقم واتساب صحيح",email:"يرجى كتابة بريد إلكتروني صحيح",wilaya:"يرجى كتابة الولاية",field:"يرجى اختيار مجال تدريبك",ready:"يرجى الاختيار",where:"يرجى الاختيار",need:"يرجى الاختيار",start:"يرجى الاختيار",aware:"يرجى الاختيار",invest:"يرجى الاختيار"};
+var MSG={name:"يرجى كتابة الاسم الكامل",phone:"يرجى كتابة رقم واتساب صحيح",email:"يرجى كتابة بريد إلكتروني صحيح",wilaya:"يرجى كتابة الولاية",field:"يرجى اختيار مجال تدريبك",ready:"يرجى الاختيار",where:"يرجى الاختيار",need:"يرجى الاختيار",start:"يرجى الاختيار",aware:"يرجى الاختيار",invest:"يرجى الاختيار",income:"يرجى الاختيار",invest_month:"يرجى الاختيار"};
 function val(n){var e=f.elements[n];if(e&&e.length&&e[0].type==='radio'){var c=f.querySelector('input[name="'+n+'"]:checked');return c?c.value:''}return(e.value||'').trim()}
 function check(){
  var ok=true;
@@ -176,6 +191,7 @@ f.addEventListener('submit',function(ev){
  document.getElementById('gerr').textContent='';
  if(!check()){var first=f.querySelector('.err:not(:empty)');if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return}
  var p={};Object.keys(MSG).forEach(function(n){p[n]=val(n)});
+ p.invest=p.invest+' | مدخول من التدريب: '+p.income+' | تستثمر هاد الشهر: '+p.invest_month;
  btn.disabled=true;btn.textContent='جارٍ الإرسال...';
  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)})
  .then(function(){f.style.display='none';document.getElementById('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'})})
